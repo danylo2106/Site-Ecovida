@@ -1,0 +1,140 @@
+<%- include("partials/header") %>
+
+<section class="section" id="conteudo" aria-labelledby="contato-title" style="padding-top: 140px; min-height: 80vh; display: flex; align-items: center;">
+  <div class="form-card" style="position: relative; overflow: hidden; max-width: 600px;">
+    <div style="position: absolute; bottom: -50px; left: -50px; width: 200px; height: 200px; background: var(--accent-color); border-radius: 50%; opacity: 0.15; z-index: 0; filter: blur(40px);"></div>
+    
+    <div style="position: relative; z-index: 1;">
+      <h2 id="contato-title" style="text-align: left; margin-bottom: 8px;">Fale Conosco</h2>
+      <p class="form-subtitle" style="text-align: left; margin-bottom: 40px;">Tem uma ideia para salvar o mundo? Compartilhe com a gente.</p>
+
+      <form action="/contato" method="POST" class="contact-form accessible-form" style="padding: 0; box-shadow: none; border: none; background: transparent;">
+        <% if (mensagemSucesso) { %>
+          <p class="message success" role="status"><%= mensagemSucesso %></p>
+        <% } %>
+
+        <% if (mensagemErro) { %>
+          <p class="message error" role="alert"><%= mensagemErro %></p>
+        <% } %>
+
+        <% 
+          let nomePadrao = dadosForm.nome || (typeof usuario !== 'undefined' && usuario ? usuario.nome : '');
+          let emailPadrao = dadosForm.email || (typeof usuario !== 'undefined' && usuario ? usuario.email : '');
+          let isReadonly = (typeof usuario !== 'undefined' && usuario) ? 'readonly' : '';
+        %>
+
+        <div class="identity-selector">
+          <p class="identity-title">Como você deseja se identificar?</p>
+          <div class="identity-options">
+            <label class="identity-card">
+              <input type="radio" name="modo_envio" value="meus_dados" class="identity-radio" onchange="toggleModoEnvio(this)" checked data-is-user="<%= typeof usuario !== 'undefined' && !!usuario ? 'true' : 'false' %>">
+              <div class="identity-card-content">
+                <span class="identity-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                  </svg>
+                </span>
+                <div class="identity-text">
+                  <span class="identity-name">Usar meus dados</span>
+                  <span class="identity-desc"><%= typeof usuario !== 'undefined' && !!usuario ? `Conectado como ${usuario.nome}` : 'Enviar com seus dados de identificação' %></span>
+                </div>
+                <div class="identity-indicator"></div>
+              </div>
+            </label>
+
+            <label class="identity-card">
+              <input type="radio" name="modo_envio" value="anonimo" class="identity-radio" onchange="toggleModoEnvio(this)">
+              <div class="identity-card-content">
+                <span class="identity-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.815 7.815 3 3m-3-3-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                  </svg>
+                </span>
+                <div class="identity-text">
+                  <span class="identity-name">Enviar de forma Anônima</span>
+                  <span class="identity-desc">Sua mensagem será enviada de forma privada e sem identificação</span>
+                </div>
+                <div class="identity-indicator"></div>
+              </div>
+            </label>
+
+            <label class="identity-card">
+              <input type="radio" name="modo_envio" value="terceiros" class="identity-radio" onchange="toggleModoEnvio(this)">
+              <div class="identity-card-content">
+                <span class="identity-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+                  </svg>
+                </span>
+                <div class="identity-text">
+                  <span class="identity-name">Usar dados de terceiros</span>
+                  <span class="identity-desc">Preencher com outro nome e e-mail de contato</span>
+                </div>
+                <div class="identity-indicator"></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="nome">Seu Nome Completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Como gosta de ser chamado?" value="<%= nomePadrao %>" <%= isReadonly %> required aria-required="true" autocomplete="name">
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="email">E-mail para Retorno</label>
+          <input type="email" id="email" name="email" placeholder="Para onde enviamos a resposta?" value="<%= emailPadrao %>" <%= isReadonly %> required aria-required="true" autocomplete="email">
+        </div>
+
+        <script>
+          function toggleModoEnvio(radio) {
+            const nomeInput = document.getElementById('nome');
+            const emailInput = document.getElementById('email');
+            
+            const radioMeusDados = document.querySelector('input[value="meus_dados"]');
+            const isUser = radioMeusDados.getAttribute('data-is-user') === 'true';
+            
+            const nomeOrig = nomeInput.defaultValue;
+            const emailOrig = emailInput.defaultValue;
+
+            if (radio.value === 'anonimo') {
+              nomeInput.readOnly = true;
+              emailInput.readOnly = true;
+              nomeInput.required = false;
+              emailInput.required = false;
+              nomeInput.value = 'Anônimo';
+              emailInput.value = 'anonimo@ecovida.com';
+            } else if (radio.value === 'terceiros') {
+              nomeInput.readOnly = false;
+              emailInput.readOnly = false;
+              nomeInput.required = true;
+              emailInput.required = true;
+              nomeInput.value = '';
+              emailInput.value = '';
+              nomeInput.placeholder = 'Digite o nome...';
+              emailInput.placeholder = 'Digite o e-mail...';
+            } else {
+              nomeInput.readOnly = isUser;
+              emailInput.readOnly = isUser;
+              nomeInput.required = true;
+              emailInput.required = true;
+              nomeInput.value = nomeOrig;
+              emailInput.value = emailOrig;
+              nomeInput.placeholder = 'Como gosta de ser chamado?';
+              emailInput.placeholder = 'Para onde enviamos a resposta?';
+            }
+          }
+        </script>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="mensagem">Sua Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva aqui suas ideias ou dúvidas..." required aria-required="true"><%= dadosForm.mensagem %></textarea>
+        </div>
+
+        <button type="submit" style="margin-top: 24px;">Enviar Mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

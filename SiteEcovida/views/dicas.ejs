@@ -1,0 +1,37 @@
+<%- include("partials/header") %>
+
+<section class="section" aria-labelledby="dicas-page-title" style="padding-top: 140px;">
+  <h2 id="dicas-page-title" style="font-size: 48px; margin-bottom: 40px; text-align: center;"><span style="font-style: italic; color: var(--primary-color);">Sustentabilidade Simplificada</span></h2>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 1000px; margin: 0 auto;">
+    
+    <article class="card" tabindex="0" style="grid-column: 1 / -1; display: flex; gap: 40px; align-items: center; padding: 48px;">
+      <div style="flex: 1;">
+        <h3 style="font-size: 32px; margin-bottom: 20px;">🚫 Reduza o Plástico</h3>
+        <p style="font-size: 18px;">Usar menos plástico ajuda a melhorar o meio ambiente porque esse material demora centenas de anos para se decompor, acumulando-se na natureza e causando poluição agressiva aos nossos oceanos.</p>
+      </div>
+      <div style="flex: 1; text-align: right; display: none;" id="desktop-img">
+         <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&q=80" alt="Garrafas de vidro reutilizáveis" style="width: 100%; border-radius: 24px; max-height: 250px; object-fit: cover;">
+      </div>
+    </article>
+
+    <article class="card" tabindex="0" style="padding: 40px;">
+      <h3>🚶 Ande Mais</h3>
+      <p>Andar a pé ou de bicicleta reduz o uso de veículos que emitem gases poluentes, como o dióxido de carbono, principal responsável pelo aquecimento global. É saúde para você e para a Terra.</p>
+    </article>
+
+    <article class="card" tabindex="0" style="padding: 40px; background: var(--primary-color); color: white;">
+      <h3 style="color: white;">🌱 Plante Árvores</h3>
+      <p style="color: rgba(255,255,255,0.8);">Plantar árvores é fundamental. Elas ajudam a absorver o dióxido de carbono da atmosfera, produzindo oxigênio limpo, melhorando a qualidade do ar e restabelecendo o equilíbrio do clima.</p>
+    </article>
+
+  </div>
+</section>
+
+<style>
+  @media(min-width: 768px) {
+    #desktop-img { display: block !important; }
+  }
+</style>
+
+<%- include("partials/footer") %>

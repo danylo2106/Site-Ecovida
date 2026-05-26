@@ -1,0 +1,708 @@
+<%- include("partials/header") %>
+
+<div style="padding-top: 140px; padding-bottom: 80px; min-height: 90vh; background-color: var(--bg-color);">
+  <div class="section" style="margin-top: 0; margin-bottom: 0;">
+    
+    
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h2 id="comunidade-title" style="font-size: clamp(36px, 5vw, 48px); margin-bottom: 16px; color: var(--primary-color); font-family: var(--font-title); font-style: italic;">
+        Diretório de Comunidades Sustentáveis
+      </h2>
+      <p style="color: var(--text-secondary); font-size: 18px; max-width: 650px; margin: 0 auto; line-height: 1.6;">
+        Descubra, participe e colabore com ecovilas, hortas urbanas, coletivos de reciclagem e ONGs ambientais em todo o Brasil em tempo real.
+      </p>
+    </div>
+
+    
+    <% if (mensagemSucesso) { %>
+      <div id="feedback-success" role="status" style="background-color: var(--success-bg); color: var(--success-text); padding: 16px 24px; border-radius: var(--radius-sm); margin-bottom: 32px; border-left: 5px solid #225C2B; font-weight: 500; display: flex; align-items: center; gap: 12px; animation: slideIn 0.3s ease;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+        </svg>
+        <span><%= mensagemSucesso %></span>
+      </div>
+    <% } %>
+
+    <% if (mensagemErro) { %>
+      <div id="feedback-error" role="alert" style="background-color: var(--error-bg); color: var(--error-text); padding: 16px 24px; border-radius: var(--radius-sm); margin-bottom: 32px; border-left: 5px solid #8C2626; font-weight: 500; display: flex; align-items: center; gap: 12px; animation: slideIn 0.3s ease;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+          <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
+        </svg>
+        <span><%= mensagemErro %></span>
+      </div>
+    <% } %>
+
+    
+    <div class="card" style="padding: 24px; margin-bottom: 40px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        
+        
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 280px; position: relative;">
+            <label for="search-input" class="skip-link">Buscar comunidades</label>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="🔍 Buscar pelo nome ou cidade da comunidade..." 
+              style="padding-left: 16px; margin-top: 0;"
+              aria-label="Buscar comunidade por nome ou cidade"
+            >
+          </div>
+          
+          <div style="width: 220px; min-width: 150px;">
+            <label for="state-filter" class="skip-link">Filtrar por Estado</label>
+            <select id="state-filter" style="width: 100%; padding: 16px; border: 1px solid #E1E8E3; border-radius: var(--radius-sm); background: #F9FAF9; font-family: var(--font-body); font-size: 16px; color: var(--text-primary); transition: var(--transition-smooth);" aria-label="Filtrar por Estado">
+              <option value="">Todos os Estados (Brasil)</option>
+              <option value="AC">Acre (AC)</option>
+              <option value="AL">Alagoas (AL)</option>
+              <option value="AM">Amazonas (AM)</option>
+              <option value="AP">Amapá (AP)</option>
+              <option value="BA">Bahia (BA)</option>
+              <option value="CE">Ceará (CE)</option>
+              <option value="DF">Distrito Federal (DF)</option>
+              <option value="ES">Espírito Santo (ES)</option>
+              <option value="GO">Goiás (GO)</option>
+              <option value="MA">Maranhão (MA)</option>
+              <option value="MG">Minas Gerais (MG)</option>
+              <option value="MS">Mato Grosso do Sul (MS)</option>
+              <option value="MT">Mato Grosso (MT)</option>
+              <option value="PA">Pará (PA)</option>
+              <option value="PB">Paraíba (PB)</option>
+              <option value="PE">Pernambuco (PE)</option>
+              <option value="PI">Piauí (PI)</option>
+              <option value="PR">Paraná (PR)</option>
+              <option value="RJ">Rio de Janeiro (RJ)</option>
+              <option value="RN">Rio Grande do Norte (RN)</option>
+              <option value="RO">Rondônia (RO)</option>
+              <option value="RR">Roraima (RR)</option>
+              <option value="RS">Rio Grande do Sul (RS)</option>
+              <option value="SC">Santa Catarina (SC)</option>
+              <option value="SE">Sergipe (SE)</option>
+              <option value="SP">São Paulo (SP)</option>
+              <option value="TO">Tocantins (TO)</option>
+            </select>
+          </div>
+        </div>
+
+        
+        <div>
+          <span style="font-weight: 500; font-size: 15px; color: var(--text-secondary); display: block; margin-bottom: 12px;">Filtrar por Categoria:</span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="category-filters" role="tablist" aria-label="Filtro de Categorias">
+            <button class="category-btn active" data-category="Todos" style="margin-top: 0; padding: 10px 20px; font-size: 14px; border-radius: var(--radius-pill); cursor: pointer;" role="tab" aria-selected="true">
+              Todas
+            </button>
+            <button class="category-btn" data-category="Ecovila" style="margin-top: 0; padding: 10px 20px; font-size: 14px; border-radius: var(--radius-pill); cursor: pointer;" role="tab" aria-selected="false">
+              Ecovilas
+            </button>
+            <button class="category-btn" data-category="Horta Comunitária" style="margin-top: 0; padding: 10px 20px; font-size: 14px; border-radius: var(--radius-pill); cursor: pointer;" role="tab" aria-selected="false">
+              Hortas Comunitárias
+            </button>
+            <button class="category-btn" data-category="Coleta Seletiva" style="margin-top: 0; padding: 10px 20px; font-size: 14px; border-radius: var(--radius-pill); cursor: pointer;" role="tab" aria-selected="false">
+              Coleta Seletiva
+            </button>
+            <button class="category-btn" data-category="ONG Ambiental" style="margin-top: 0; padding: 10px 20px; font-size: 14px; border-radius: var(--radius-pill); cursor: pointer;" role="tab" aria-selected="false">
+              ONGs Ambientais
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+      <div id="results-count" style="font-weight: 500; color: var(--text-secondary);">
+        Carregando comunidades...
+      </div>
+      
+      <button id="toggle-form-btn" style="margin-top: 0; padding: 12px 24px; font-size: 15px; border-radius: var(--radius-pill); display: flex; align-items: center; gap: 8px; background-color: var(--accent-color); transition: var(--transition-smooth);" onmouseover="this.style.backgroundColor='#9B7A49'" onmouseout="this.style.backgroundColor='var(--accent-color)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+          <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+        </svg>
+        <span>Cadastrar Nova Comunidade</span>
+      </button>
+    </div>
+
+    
+    <div id="form-comunidade-container" class="card" style="display: none; padding: 32px; margin-bottom: 40px; border-radius: var(--radius-md); border: 2px dashed var(--accent-color); animation: fadeIn 0.4s ease;">
+      <h3 style="font-size: 24px; margin-bottom: 24px; color: var(--primary-color); font-family: var(--font-title); font-style: italic; display: flex; align-items: center; gap: 8px;">
+        🌱 Cadastrar Nova Comunidade Sustentável
+      </h3>
+      
+      <form action="/comunidade/cadastrar" method="POST" class="accessible-form">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div style="grid-column: span 2;">
+            <label for="nome-comunidade" style="font-weight: 500; display: block; margin-bottom: 8px;">Nome da Comunidade *</label>
+            <input type="text" id="nome-comunidade" name="nome" placeholder="Ex: Ecovila Viver Simples" required aria-required="true">
+          </div>
+
+          <div>
+            <label for="categoria-comunidade" style="font-weight: 500; display: block; margin-bottom: 8px;">Categoria *</label>
+            <select id="categoria-comunidade" name="categoria" required aria-required="true" style="width: 100%; padding: 16px; border: 1px solid #E1E8E3; border-radius: var(--radius-sm); background: #F9FAF9; font-family: var(--font-body); font-size: 16px; color: var(--text-primary);">
+              <option value="">Selecione uma categoria</option>
+              <option value="Ecovila">Ecovila</option>
+              <option value="Horta Comunitária">Horta Comunitária</option>
+              <option value="Coleta Seletiva">Coleta Seletiva</option>
+              <option value="ONG Ambiental">ONG Ambiental</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 80px 1fr; gap: 12px;">
+            <div>
+              <label for="estado-comunidade" style="font-weight: 500; display: block; margin-bottom: 8px;">UF *</label>
+              <select id="estado-comunidade" name="estado" required aria-required="true" style="width: 100%; padding: 16px; border: 1px solid #E1E8E3; border-radius: var(--radius-sm); background: #F9FAF9; font-family: var(--font-body); font-size: 16px; color: var(--text-primary);">
+                <option value="">--</option>
+                <option value="AC">AC</option>
+                <option value="AL">AL</option>
+                <option value="AM">AM</option>
+                <option value="AP">AP</option>
+                <option value="BA">BA</option>
+                <option value="CE">CE</option>
+                <option value="DF">DF</option>
+                <option value="ES">ES</option>
+                <option value="GO">GO</option>
+                <option value="MA">MA</option>
+                <option value="MG">MG</option>
+                <option value="MS">MS</option>
+                <option value="MT">MT</option>
+                <option value="PA">PA</option>
+                <option value="PB">PB</option>
+                <option value="PE">PE</option>
+                <option value="PI">PI</option>
+                <option value="PR">PR</option>
+                <option value="RJ">RJ</option>
+                <option value="RN">RN</option>
+                <option value="RO">RO</option>
+                <option value="RR">RR</option>
+                <option value="RS">RS</option>
+                <option value="SC">SC</option>
+                <option value="SE">SE</option>
+                <option value="SP">SP</option>
+                <option value="TO">TO</option>
+              </select>
+            </div>
+            <div>
+              <label for="cidade-comunidade" style="font-weight: 500; display: block; margin-bottom: 8px;">Cidade *</label>
+              <input type="text" id="cidade-comunidade" name="cidade" placeholder="Ex: Piracicaba" required aria-required="true">
+            </div>
+          </div>
+
+          <div style="grid-column: span 2;">
+            <label for="descricao-comunidade" style="font-weight: 500; display: block; margin-bottom: 8px;">Descrição * (Explique o objetivo e o trabalho da comunidade)</label>
+            <textarea id="descricao-comunidade" name="descricao" rows="4" placeholder="Fale um pouco sobre o trabalho ambiental realizado, como participar e a visão ecológica da comunidade..." required aria-required="true"></textarea>
+          </div>
+
+          <div style="grid-column: span 2;">
+            <label for="contato-comunidade" style="font-weight: 500; display: block; margin-bottom: 8px;">Website ou Redes Sociais *</label>
+            <input type="url" id="contato-comunidade" name="contato" placeholder="Ex: https://www.meusite.org ou instagram.com/usuario" required aria-required="true">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 12px;">
+          <button type="button" id="cancel-form-btn" style="margin-top:0; padding: 12px 24px; font-size: 15px; border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); border: 1px solid #E1E8E3;">
+            Cancelar
+          </button>
+          <button type="submit" style="margin-top:0; padding: 12px 28px; font-size: 15px; border-radius: var(--radius-pill); background-color: var(--primary-color);">
+            Salvar Comunidade
+          </button>
+        </div>
+      </form>
+    </div>
+
+    
+    <div id="no-results-msg" class="card" style="display: none; text-align: center; padding: 60px; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);">
+      <div style="font-size: 64px; margin-bottom: 24px;">🔍</div>
+      <h3 style="font-size: 24px; color: var(--primary-color); margin-bottom: 12px; font-family: var(--font-title); font-style: italic;">Nenhuma comunidade encontrada</h3>
+      <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto; font-size: 16px;">
+        Tente ajustar sua busca por nome ou cidade, mude o estado filtrado ou selecione outra categoria. Você também pode cadastrar esta comunidade!
+      </p>
+    </div>
+
+    
+    <div class="cards" id="comunidades-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px;">
+      <% comunidades.forEach(comunidade => { %>
+        <% 
+          
+          const totalMembros = comunidade.membros_ativos + comunidade.membros_novos_count;
+          
+          
+          let badgeBg = '#E7F0E6';
+          let badgeText = '#2F5A41';
+          if (comunidade.categoria === 'Horta Comunitária') {
+            badgeBg = '#F7EEDB';
+            badgeText = '#B4905A';
+          } else if (comunidade.categoria === 'Coleta Seletiva') {
+            badgeBg = '#E3ECF5';
+            badgeText = '#2A5B8C';
+          } else if (comunidade.categoria === 'ONG Ambiental') {
+            badgeBg = '#E2F5F0';
+            badgeText = '#1E6B52';
+          }
+        %>
+        <article 
+          class="card comunidade-card" 
+          id="comunidade-<%= comunidade.id %>"
+          data-nome="<%= comunidade.nome.toLowerCase() %>"
+          data-cidade="<%= comunidade.cidade.toLowerCase() %>"
+          data-estado="<%= comunidade.estado %>"
+          data-categoria="<%= comunidade.categoria %>"
+          style="padding: 28px; border-radius: var(--radius-md); display: flex; flex-direction: column; justify-content: space-between; height: 100%; transition: var(--transition-smooth); scroll-margin-top: 160px;"
+        >
+          
+          <div id="view-mode-<%= comunidade.id %>" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; width: 100%;">
+            <div>
+              
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                <span style="background-color: <%= badgeBg %>; color: <%= badgeText %>; padding: 6px 14px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                  <%= comunidade.categoria %>
+                </span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <% if (usuario && comunidade.criador_id === usuario.id) { %>
+                    <button 
+                      type="button" 
+                      class="btn-editar-card" 
+                      data-id="<%= comunidade.id %>"
+                      aria-label="Editar esta comunidade" 
+                      style="background: transparent; color: var(--accent-color); padding: 6px; border: 1px solid transparent; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0; transition: var(--transition-smooth);" 
+                      onmouseover="this.style.background='rgba(180, 144, 90, 0.1)'; this.style.borderColor='rgba(180, 144, 90, 0.2)';" 
+                      onmouseout="this.style.background='transparent'; this.style.borderColor='transparent';"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: block;">
+                        <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.03l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z"/>
+                      </svg>
+                    </button>
+                    <form action="/comunidade/excluir/<%= comunidade.id %>" method="POST" style="margin: 0; display: inline;" onsubmit="return confirm('Tem certeza que deseja excluir a comunidade &quot;<%= comunidade.nome %>&quot;? Esta ação não pode ser desfeita.');">
+                      <button 
+                        type="submit" 
+                        aria-label="Excluir esta comunidade" 
+                        style="background: transparent; color: var(--error-text); padding: 6px; border: 1px solid transparent; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0; transition: var(--transition-smooth);" 
+                        onmouseover="this.style.background='rgba(140, 38, 38, 0.1)'; this.style.borderColor='rgba(140, 38, 38, 0.2)';" 
+                        onmouseout="this.style.background='transparent'; this.style.borderColor='transparent';"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: block;">
+                          <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                          <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                        </svg>
+                      </button>
+                    </form>
+                  <% } %>
+                  <span style="font-weight: 700; color: var(--accent-color); font-size: 14px; background: rgba(180, 144, 90, 0.1); padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px;">
+                    📍 <%= comunidade.estado %>
+                  </span>
+                </div>
+              </div>
+
+              
+              <h3 style="font-size: 24px; margin-bottom: 8px; font-family: var(--font-title); font-style: italic; color: var(--primary-color);">
+                <%= comunidade.nome %>
+              </h3>
+
+              
+              <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; display: flex; align-items: center; gap: 4px;">
+                <span><%= comunidade.cidade %> - <%= comunidade.estado %></span>
+              </div>
+
+              
+              <p style="font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; height: 96px;">
+                <%= comunidade.descricao %>
+              </p>
+            </div>
+
+            
+            <div>
+              
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-primary); font-weight: 500; border-top: 1px solid #E1E8E3; padding-top: 16px; margin-bottom: 20px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="var(--primary-color)" viewBox="0 0 16 16" style="opacity: 0.85;">
+                  <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8Zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816ZM6 2a2 2 0 1 1-2 2 2 2 0 0 1 2-2Zm0-1a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+                <span><%= totalMembros %> <%= totalMembros === 1 ? 'membro ativo' : 'membros ativos' %></span>
+              </div>
+
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                
+                <form action="/comunidade/entrar/<%= comunidade.id %>" method="POST" style="margin:0; width: 100%;">
+                  <% if (comunidade.usuario_membro === 1) { %>
+                    <button 
+                      type="submit" 
+                      class="btn-membro-participando" 
+                      style="margin-top:0; padding: 12px 8px; font-size: 14px; border-radius: var(--radius-pill); width: 100%; border: 1px solid var(--primary-color); background-color: var(--success-bg); color: var(--success-text); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; transition: var(--transition-smooth);"
+                      onmouseover="this.textContent='Sair ✖'; this.style.backgroundColor='var(--error-bg)'; this.style.color='var(--error-text)'; this.style.borderColor='var(--error-text)';"
+                      onmouseout="this.innerHTML='Participando ✓'; this.style.backgroundColor='var(--success-bg)'; this.style.color='var(--success-text)'; this.style.borderColor='var(--primary-color)';"
+                    >
+                      Participando ✓
+                    </button>
+                  <% } else { %>
+                    <button 
+                      type="submit" 
+                      style="margin-top:0; padding: 12px 8px; font-size: 14px; border-radius: var(--radius-pill); width: 100%; background-color: var(--primary-color); color: white; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 4px; transition: var(--transition-smooth);"
+                    >
+                      + Entrar
+                    </button>
+                  <% } %>
+                </form>
+
+                
+                <a 
+                  href="<%= comunidade.contato %>" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  style="display: flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; padding: 12px 8px; font-size: 14px; border-radius: var(--radius-pill); width: 100%; border: 1px solid #E1E8E3; background: #F9FAF9; color: var(--text-secondary); font-weight: 500; transition: var(--transition-smooth);"
+                  onmouseover="this.style.background='#EAEFEA'; this.style.color='var(--primary-color)';"
+                  onmouseout="this.style.background='#F9FAF9'; this.style.color='var(--text-secondary)';"
+                >
+                  Website 
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
+                    <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          
+          <% if (usuario && comunidade.criador_id === usuario.id) { %>
+            <div id="edit-mode-<%= comunidade.id %>" style="display: none; flex-direction: column; justify-content: space-between; height: 100%; width: 100%;">
+              <form action="/comunidade/editar/<%= comunidade.id %>" method="POST" style="display: flex; flex-direction: column; gap: 12px; margin: 0; width: 100%;">
+                
+                <h4 style="font-size: 18px; color: var(--primary-color); font-family: var(--font-title); font-style: italic; margin-bottom: 4px;">
+                  Editar Comunidade
+                </h4>
+
+                <div>
+                  <label for="edit-nome-<%= comunidade.id %>" class="skip-link">Nome da Comunidade</label>
+                  <input 
+                    type="text" 
+                    id="edit-nome-<%= comunidade.id %>" 
+                    name="nome" 
+                    value="<%= comunidade.nome %>" 
+                    placeholder="Nome da comunidade" 
+                    required 
+                    style="padding: 10px 12px; font-size: 14px;"
+                  >
+                </div>
+
+                <div>
+                  <label for="edit-categoria-<%= comunidade.id %>" class="skip-link">Categoria</label>
+                  <select 
+                    id="edit-categoria-<%= comunidade.id %>" 
+                    name="categoria" 
+                    required 
+                    style="width: 100%; padding: 10px 12px; border: 1px solid #E1E8E3; border-radius: var(--radius-sm); background: #F9FAF9; font-family: var(--font-body); font-size: 14px; color: var(--text-primary);"
+                  >
+                    <option value="Ecovila" <%= comunidade.categoria === 'Ecovila' ? 'selected' : '' %>>Ecovila</option>
+                    <option value="Horta Comunitária" <%= comunidade.categoria === 'Horta Comunitária' ? 'selected' : '' %>>Horta Comunitária</option>
+                    <option value="Coleta Seletiva" <%= comunidade.categoria === 'Coleta Seletiva' ? 'selected' : '' %>>Coleta Seletiva</option>
+                    <option value="ONG Ambiental" <%= comunidade.categoria === 'ONG Ambiental' ? 'selected' : '' %>>ONG Ambiental</option>
+                  </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 80px 1fr; gap: 8px;">
+                  <div>
+                    <label for="edit-estado-<%= comunidade.id %>" class="skip-link">UF</label>
+                    <select 
+                      id="edit-estado-<%= comunidade.id %>" 
+                      name="estado" 
+                      required 
+                      style="width: 100%; padding: 10px 12px; border: 1px solid #E1E8E3; border-radius: var(--radius-sm); background: #F9FAF9; font-family: var(--font-body); font-size: 14px; color: var(--text-primary);"
+                    >
+                      <% const ufsList = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']; %>
+                      <% ufsList.forEach(uf => { %>
+                        <option value="<%= uf %>" <%= comunidade.estado === uf ? 'selected' : '' %>><%= uf %></option>
+                      <% }) %>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="edit-cidade-<%= comunidade.id %>" class="skip-link">Cidade</label>
+                    <input 
+                      type="text" 
+                      id="edit-cidade-<%= comunidade.id %>" 
+                      name="cidade" 
+                      value="<%= comunidade.cidade %>" 
+                      placeholder="Cidade" 
+                      required 
+                      style="padding: 10px 12px; font-size: 14px;"
+                    >
+                  </div>
+                </div>
+
+                <div>
+                  <label for="edit-descricao-<%= comunidade.id %>" class="skip-link">Descrição</label>
+                  <textarea 
+                    id="edit-descricao-<%= comunidade.id %>" 
+                    name="descricao" 
+                    rows="3" 
+                    placeholder="Descrição" 
+                    required 
+                    style="padding: 10px 12px; font-size: 14px; height: 80px; resize: vertical;"
+                  ><%= comunidade.descricao %></textarea>
+                </div>
+
+                <div>
+                  <label for="edit-contato-<%= comunidade.id %>" class="skip-link">Website / Contato</label>
+                  <input 
+                    type="url" 
+                    id="edit-contato-<%= comunidade.id %>" 
+                    name="contato" 
+                    value="<%= comunidade.contato %>" 
+                    placeholder="Website ou link de contato" 
+                    required 
+                    style="padding: 10px 12px; font-size: 14px;"
+                  >
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;">
+                  <button 
+                    type="button" 
+                    class="btn-cancelar-card" 
+                    data-id="<%= comunidade.id %>" 
+                    style="margin-top: 0; padding: 10px; font-size: 14px; border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); border: 1px solid #E1E8E3;"
+                  >
+                    Cancelar
+                  </button>
+                  <button 
+                    type="submit" 
+                    style="margin-top: 0; padding: 10px; font-size: 14px; border-radius: var(--radius-pill); background-color: var(--primary-color); color: white;"
+                  >
+                    Salvar
+                  </button>
+                </div>
+              </form>
+            </div>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+
+  </div>
+</div>
+
+
+<style>
+  .category-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid #E1E8E3;
+    transition: var(--transition-smooth);
+  }
+  .category-btn:hover {
+    background: rgba(47, 90, 65, 0.05);
+    color: var(--primary-color);
+  }
+  .category-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+  }
+  
+  
+  @keyframes slideIn {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    
+    const successMsg = document.getElementById('feedback-success');
+    const errorMsg = document.getElementById('feedback-error');
+    if (successMsg) {
+      setTimeout(() => {
+        successMsg.style.transition = 'opacity 0.5s ease';
+        successMsg.style.opacity = '0';
+        setTimeout(() => successMsg.remove(), 500);
+      }, 6000);
+    }
+    if (errorMsg) {
+      setTimeout(() => {
+        errorMsg.style.transition = 'opacity 0.5s ease';
+        errorMsg.style.opacity = '0';
+        setTimeout(() => errorMsg.remove(), 500);
+      }, 6000);
+    }
+
+    
+    const toggleFormBtn = document.getElementById('toggle-form-btn');
+    const cancelFormBtn = document.getElementById('cancel-form-btn');
+    const formContainer = document.getElementById('form-comunidade-container');
+
+    if (toggleFormBtn && formContainer) {
+      toggleFormBtn.addEventListener('click', () => {
+        if (formContainer.style.display === 'none') {
+          formContainer.style.display = 'block';
+          toggleFormBtn.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+            </svg>
+            <span>Fechar Cadastro</span>
+          `;
+          toggleFormBtn.style.backgroundColor = 'var(--error-text)';
+          formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          closeForm();
+        }
+      });
+    }
+
+    if (cancelFormBtn) {
+      cancelFormBtn.addEventListener('click', closeForm);
+    }
+
+    function closeForm() {
+      formContainer.style.display = 'none';
+      toggleFormBtn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+          <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+        </svg>
+        <span>Cadastrar Nova Comunidade</span>
+      `;
+      toggleFormBtn.style.backgroundColor = 'var(--accent-color)';
+    }
+
+    
+    const searchInput = document.getElementById('search-input');
+    const stateFilter = document.getElementById('state-filter');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const cards = document.querySelectorAll('.comunidade-card');
+    const noResultsMsg = document.getElementById('no-results-msg');
+    const resultsCountElement = document.getElementById('results-count');
+
+    let activeCategory = 'Todos';
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      const selectedState = stateFilter.value; 
+      
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const nome = card.getAttribute('data-nome');
+        const cidade = card.getAttribute('data-cidade');
+        const estado = card.getAttribute('data-estado');
+        const categoria = card.getAttribute('data-categoria');
+
+        
+        const matchesQuery = !query || nome.includes(query) || cidade.includes(query);
+        
+        
+        const matchesState = !selectedState || estado === selectedState;
+        
+        
+        const matchesCategory = activeCategory === 'Todos' || categoria === activeCategory;
+
+        if (matchesQuery && matchesState && matchesCategory) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      
+      if (visibleCount === 0) {
+        noResultsMsg.style.display = 'block';
+        resultsCountElement.textContent = 'Nenhuma comunidade encontrada';
+      } else {
+        noResultsMsg.style.display = 'none';
+        resultsCountElement.textContent = `${visibleCount} ${visibleCount === 1 ? 'comunidade encontrada' : 'comunidades encontradas'}`;
+      }
+    }
+
+    
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    
+    if (stateFilter) {
+      stateFilter.addEventListener('change', applyFilters);
+    }
+
+    
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        categoryButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeCategory = btn.getAttribute('data-category');
+        
+        applyFilters();
+      });
+    });
+    
+    const editButtons = document.querySelectorAll('.btn-editar-card');
+    const cancelButtons = document.querySelectorAll('.btn-cancelar-card');
+
+    editButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const viewMode = document.getElementById(`view-mode-${id}`);
+        const editMode = document.getElementById(`edit-mode-${id}`);
+        if (viewMode && editMode) {
+          viewMode.style.display = 'none';
+          editMode.style.display = 'flex';
+        }
+      });
+    });
+
+    cancelButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const viewMode = document.getElementById(`view-mode-${id}`);
+        const editMode = document.getElementById(`edit-mode-${id}`);
+        if (viewMode && editMode) {
+          editMode.style.display = 'none';
+          viewMode.style.display = 'flex';
+        }
+      });
+    });
+
+    
+    applyFilters();
+
+    
+    const hash = window.location.hash;
+    if (hash && hash.startsWith('#comunidade-')) {
+      const targetCard = document.querySelector(hash);
+      if (targetCard) {
+        setTimeout(() => {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetCard.style.outline = '2px solid var(--accent-color)';
+          targetCard.style.outlineOffset = '4px';
+          setTimeout(() => {
+            targetCard.style.transition = 'outline 0.8s ease';
+            targetCard.style.outline = '2px solid transparent';
+          }, 3000);
+        }, 300);
+      }
+    }
+  });
+</script>
+
+<%- include("partials/footer") %>

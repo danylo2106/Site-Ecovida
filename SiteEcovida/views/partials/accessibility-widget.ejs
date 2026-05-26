@@ -1,0 +1,41 @@
+<div id="accessibility-widget" class="accessibility-widget">
+  <button id="accessibility-toggle" class="accessibility-toggle" aria-label="Abrir menu de acessibilidade" aria-expanded="false">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accessibility-icon">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+      <path d="M2 12h20"></path>
+    </svg>
+  </button>
+  
+  <div id="accessibility-menu" class="accessibility-menu" aria-hidden="true">
+    <div class="accessibility-header">
+      <h3>Acessibilidade</h3>
+    </div>
+    <ul class="accessibility-options">
+      <li>
+        <button id="contrast-toggle-widget" class="access-btn" aria-pressed="false">
+          <span class="access-icon">◐</span>
+          Alto Contraste
+        </button>
+      </li>
+      <li>
+        <button id="increase-font" class="access-btn">
+          <span class="access-icon">A+</span>
+          Aumentar Texto
+        </button>
+      </li>
+      <li>
+        <button id="decrease-font" class="access-btn">
+          <span class="access-icon">A-</span>
+          Diminuir Texto
+        </button>
+      </li>
+      <li>
+        <button id="highlight-links" class="access-btn" aria-pressed="false">
+          <span class="access-icon">🔗</span>
+          Destacar Links
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

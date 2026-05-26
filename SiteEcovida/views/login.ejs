@@ -1,0 +1,76 @@
+<%- include("partials/header") %>
+
+  <section class="auth-split" aria-labelledby="titulo-login">
+    <div class="auth-image"
+      style="background-image: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80');">
+      <div class="auth-image-content">
+        <h2>Bem-vindo de volta</h2>
+        <p>Continue sua jornada de impacto positivo. Cada pequena ação importa na construção de um futuro sustentável.
+        </p>
+      </div>
+    </div>
+
+    <div class="auth-form-container">
+      <div class="auth-form-wrapper">
+        <% if (usuario) { %>
+          <div style="text-align: center;">
+            <h2 id="titulo-login">Você já está logado!</h2>
+            <p><strong>
+                <%= usuario.nome %>
+              </strong></p>
+            <p style="margin-bottom: 32px;">
+              <%= usuario.email %>
+            </p>
+            <form action="/logout" method="POST" class="accessible-form">
+              <button type="submit" aria-label="Sair da sua conta">Desconectar Conta</button>
+            </form>
+          </div>
+          <% } else { %>
+            <form class="accessible-form" action="/login" method="POST">
+              <h2 id="titulo-login">Acesse sua Conta</h2>
+              <p>Junte-se a nós para cultivar um futuro melhor.</p>
+
+              <% if (erroLogin) { %>
+                <p class="message error" role="alert">
+                  <%= erroLogin %>
+                </p>
+                <% } %>
+
+                  <% if (sucessoLogin) { %>
+                    <p class="message success" role="status">
+                      <%= sucessoLogin %>
+                    </p>
+                    <% } %>
+
+                      <div style="display: flex; flex-direction: column;">
+                        <label for="email">Endereço de E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="Ex: joao@email.com" required
+                          aria-required="true" autocomplete="email">
+                      </div>
+
+                      <div style="display: flex; flex-direction: column; margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                          <label for="senha" style="margin-bottom: 0;">Sua Senha</label>
+                          <a href="/recuperar"
+                            style="font-size: 14px; color: var(--primary-color); text-decoration: none; font-weight: 600;">Esqueceu
+                            a senha?</a>
+                        </div>
+                        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required
+                          aria-required="true" autocomplete="current-password" style="margin-top: 8px;">
+                      </div>
+
+                      <button type="submit" style="margin-bottom: 16px;">Entrar</button>
+
+                      <div style="text-align: center; border-top: 1px solid var(--border-light); padding-top: 16px;">
+                        <p style="margin-bottom: 12px; color: var(--text-secondary);">Ainda não tem conta?</p>
+                        <a href="/cadastro"
+                          style="display: inline-block; padding: 12px 24px; background: transparent; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; border-radius: 6px; font-weight: 600; width: 100%; box-sizing: border-box;">Criar
+                          Nova Conta</a>
+                      </div>
+            </form>
+            <% } %>
+      </div>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>

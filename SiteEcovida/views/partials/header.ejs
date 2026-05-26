@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoVida - Dicas de sustentabilidade, preservação do meio ambiente e atitudes ecológicas.">
+  <title><%= title %> | EcoVida</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <button onclick="history.back()" class="btn-voltar" aria-label="Voltar" style="position: fixed; top: 20px; left: 20px; z-index: 9999; background: var(--primary-color, #28a745); color: white; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; transition: opacity 0.2s;" title="Voltar" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">←</button>
+  <header role="banner">
+    <div class="container" style="display: flex; align-items: center; position: relative;">
+      <a href="/" style="text-decoration: none;"><h1 class="logo">EcoVida</h1></a>
+
+      <nav aria-label="Menu principal">
+        <ul class="nav-menu" id="menu-navegacao" role="menubar">
+          <li role="none"><a role="menuitem" href="/">Início</a></li>
+          <li role="none"><a role="menuitem" href="/sobre">Sobre</a></li>
+          <li role="none"><a role="menuitem" href="/dicas">Dicas</a></li>
+          <li role="none"><a role="menuitem" href="/noticias">Notícias</a></li>
+          <li role="none"><a role="menuitem" href="/contato">Contato</a></li>
+          
+          <% if (usuario) { %>
+            <li role="none"><a role="menuitem" href="/comunidade">Comunidade</a></li>
+            <li role="none" class="profile-dropdown">
+              <button class="profile-btn" aria-haspopup="true" aria-expanded="false">
+                Olá, <%= usuario.nome.split(' ')[0] %> ▼
+              </button>
+              <div class="profile-dropdown-content">
+                <a href="/perfil">Meu Perfil</a>
+                <form action="/logout" method="POST" style="margin: 0;">
+                   <button type="submit" class="logout-btn">Sair</button>
+                </form>
+              </div>
+            </li>
+          <% } else { %>
+            <li role="none"><a role="menuitem" href="/login">Login</a></li>
+          <% } %>
+        </ul>
+      </nav>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const currentPath = window.location.pathname;
+          document.querySelectorAll('.nav-menu a[role="menuitem"]').forEach(link => {
+            if (link.getAttribute('href') === currentPath || (currentPath !== '/' && link.getAttribute('href').startsWith(currentPath))) {
+              link.style.fontWeight = 'bold';
+              link.style.borderBottom = '2px solid var(--primary-color, #28a745)';
+              link.style.paddingBottom = '4px';
+            }
+          });
+        });
+      </script>
+
+      <div class="header-actions">
+        <button
+          class="menu-toggle"
+          aria-label="Abrir ou fechar menu de navegação"
+          aria-expanded="false"
+          aria-controls="menu-navegacao"
+          type="button"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1" role="main">

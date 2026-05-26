@@ -1,0 +1,98 @@
+<%- include("partials/header") %>
+
+<section class="section" aria-labelledby="perfil-title" style="padding-top: 140px; min-height: 80vh;">
+  <article class="form-card" style="max-width: 550px;">
+    <h2 id="perfil-title" style="font-size: 36px; margin-bottom: 24px; text-align: center; color: var(--primary-color); font-family: var(--font-title); font-style: italic;">Meu Perfil</h2>
+    
+    <% if (mensagemSucesso) { %>
+      <p class="message success" role="status" id="feedback-success"><%= mensagemSucesso %></p>
+    <% } %>
+
+    <% if (mensagemErro) { %>
+      <p class="message error" role="alert" id="feedback-error"><%= mensagemErro %></p>
+    <% } %>
+
+    <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 24px; align-items: center;">
+      <div style="width: 100px; height: 100px; border-radius: 50%; background-color: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; box-shadow: var(--shadow-soft);">
+        <%= usuario.nome.charAt(0).toUpperCase() %>
+      </div>
+      
+      <div id="view-container" style="width: 100%; display: <%= editMode ? 'none' : 'flex' %>; flex-direction: column; gap: 24px; align-items: center;">
+        <div style="text-align: center;">
+          <h3 style="font-size: 28px; margin: 0; color: var(--text-primary);"><%= usuario.nome %></h3>
+          <p style="color: var(--text-secondary); margin: 8px 0 0 0; font-size: 16px;"><%= usuario.email %></p>
+        </div>
+        
+        <div style="width: 100%; border-top: 1px solid #E1E8E3; padding-top: 24px; margin-top: 16px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px;">
+            <strong style="color: var(--text-primary);">Nome Completo:</strong>
+            <span style="color: var(--text-secondary);"><%= usuario.nome %></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px;">
+            <strong style="color: var(--text-primary);">E-mail:</strong>
+            <span style="color: var(--text-secondary);"><%= usuario.email %></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px;">
+            <strong style="color: var(--text-primary);">Status:</strong>
+            <span style="color: var(--success-text); background: var(--success-bg); padding: 4px 12px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600;">Ativo</span>
+          </div>
+        </div>
+        
+        <div style="width: 100%; text-align: center; margin-top: 16px;">
+          <button type="button" id="btn-edit" class="hero-link" style="width: 100%; justify-content: center; border: none; font-size: 16px; cursor: pointer;">Editar Perfil</button>
+        </div>
+      </div>
+
+      <div id="edit-container" style="width: 100%; display: <%= editMode ? 'block' : 'none' %>;">
+        <form action="/perfil" method="POST" class="accessible-form" style="width: 100%;">
+          <div>
+            <label for="nome" style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-primary);">Nome Completo</label>
+            <input type="text" id="nome" name="nome" value="<%= usuario.nome %>" required aria-required="true" autocomplete="name">
+          </div>
+
+          <div style="margin-top: 20px;">
+            <label for="email" style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-primary);">E-mail</label>
+            <input type="email" id="email" name="email" value="<%= usuario.email %>" required aria-required="true" autocomplete="email">
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 32px;">
+            <button type="submit" style="margin-top: 0; width: 100%;">Salvar Alterações</button>
+            <button type="button" id="btn-cancel" style="justify-content: center; background: transparent; border: 1px solid var(--primary-color); color: var(--primary-color); width: 100%; text-align: center; padding: 18px; font-weight: 500; cursor: pointer; border-radius: var(--radius-pill); transition: var(--transition-smooth); margin-top: 0;" onmouseover="this.style.background='var(--primary-color)'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='var(--primary-color)'">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const viewContainer = document.getElementById('view-container');
+    const editContainer = document.getElementById('edit-container');
+    const btnEdit = document.getElementById('btn-edit');
+    const btnCancel = document.getElementById('btn-cancel');
+    const nomeInput = document.getElementById('nome');
+
+    if (btnEdit && btnCancel) {
+      btnEdit.addEventListener('click', () => {
+        const feedbackSuccess = document.getElementById('feedback-success');
+        const feedbackError = document.getElementById('feedback-error');
+        if (feedbackSuccess) feedbackSuccess.style.display = 'none';
+        if (feedbackError) feedbackError.style.display = 'none';
+
+        viewContainer.style.display = 'none';
+        editContainer.style.display = 'block';
+        nomeInput.focus();
+        nomeInput.select();
+      });
+
+      btnCancel.addEventListener('click', () => {
+        viewContainer.style.display = 'flex';
+        editContainer.style.display = 'none';
+        btnEdit.focus();
+      });
+    }
+  });
+</script>
+
+<%- include("partials/footer") %>

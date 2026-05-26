@@ -1,0 +1,77 @@
+<%- include("partials/header") %>
+
+<section class="auth-split" aria-labelledby="cadastro-title">
+  <div class="auth-image" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80');">
+    <div class="auth-image-content">
+      <h2>Sua semente para a mudança</h2>
+      <p>Crie sua conta na EcoVida e comece a transformar o mundo com atitudes sustentáveis e informação de qualidade.</p>
+    </div>
+  </div>
+
+  <div class="auth-form-container">
+    <div class="auth-form-wrapper">
+      <h2 id="cadastro-title">Crie sua Conta</h2>
+      <p>Faça parte da nossa comunidade sustentável.</p>
+
+      <form action="/cadastro" method="POST" class="accessible-form">
+        <% if (erroCadastro) { %>
+          <p class="message error" role="alert"><%= erroCadastro %></p>
+        <% } %>
+
+        <% if (sucessoCadastro) { %>
+          <p class="message success" role="status"><%= sucessoCadastro %></p>
+        <% } %>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="nome">Como devemos chamá-lo?</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            value="<%= dadosForm.nome %>"
+            placeholder="Ex: João da Silva"
+            required
+            aria-required="true"
+            autocomplete="name"
+          >
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="email">Endereço de E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="<%= dadosForm.email %>"
+            placeholder="Ex: joao@email.com"
+            required
+            aria-required="true"
+            autocomplete="email"
+          >
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <label for="senha">Crie uma Senha Forte</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Mínimo de 6 caracteres"
+            required
+            aria-required="true"
+            autocomplete="new-password"
+          >
+        </div>
+
+        <button type="submit">Finalizar Cadastro</button>
+        
+        <p class="form-link-text">
+          Já possui conta?
+          <a href="/login">Faça login aqui</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

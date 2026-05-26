@@ -1,0 +1,65 @@
+<%- include("partials/header") %>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <h2 id="hero-title">Preserve o planeta<br><span>para o futuro</span></h2>
+    <p>Pequenas atitudes diárias, quando cultivadas em comunidade, são capazes de transformar o amanhã. Conecte-se com a
+      natureza hoje.</p>
+    <a class="hero-link" href="/sobre" role="button">Entenda</a>
+  </section>
+
+  <section class="section" aria-labelledby="dicas-title">
+    <div class="home-split">
+      <div>
+        <h2 id="dicas-title" style="text-align: left; margin-bottom: 30px;">O Poder das<br>Pequenas Ações</h2>
+        <p style="font-size: 18px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.8;">
+          Não é preciso mudar o mundo sozinho. Através de escolhas mais conscientes sobre o que consumimos, como
+          reciclamos e a energia que utilizamos, criamos um impacto poderoso em cadeia.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <article style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="background: var(--success-bg); padding: 12px; border-radius: 50%; font-size: 20px;">♻️</div>
+            <div>
+              <h3 style="font-size: 20px; font-style: normal; margin-bottom: 4px;">Reciclagem Inteligente</h3>
+              <p style="font-size: 15px; color: var(--text-secondary);">Separe seus resíduos de forma responsável.</p>
+            </div>
+          </article>
+
+          <article style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="background: var(--success-bg); padding: 12px; border-radius: 50%; font-size: 20px;">💧</div>
+            <div>
+              <h3 style="font-size: 20px; font-style: normal; margin-bottom: 4px;">Uso Consciente da Água</h3>
+              <p style="font-size: 15px; color: var(--text-secondary);">Cada gota preservada mantém ecossistemas vivos.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80"
+          alt="Mãos segurando uma pequena planta no solo" class="home-image" loading="lazy">
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="cta-title"
+    style="text-align: center; background: var(--primary-color); color: white; padding: 80px 40px; border-radius: var(--radius-lg); margin-top: 120px;">
+    <% if (usuario) { %>
+      <h2 id="cta-title" style="color: white; margin-bottom: 24px; font-size: 40px;">Que bom ter você aqui, <%=
+          usuario.nome.split(' ')[0] %>!</h2>
+      <p style="font-size: 20px; color: rgba(255,255,255,0.8); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Explore nossas dicas e notícias para continuar sua jornada sustentável.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="/dicas" class="hero-link" style="background: white; color: var(--primary-color);">Ver Dicas</a>
+        <a href="/noticias" class="hero-link" style="background: transparent; border: 1px solid white;">Ler Notícias</a>
+      </div>
+    <% } else { %>
+      <h2 id="cta-title" style="color: white; margin-bottom: 24px; font-size: 40px;">Faça parte da mudança</h2>
+      <p style="font-size: 20px; color: rgba(255,255,255,0.8); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Junte-se à nossa comunidade de pessoas comprometidas em criar um impacto positivo no mundo.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="/cadastro" class="hero-link" style="background: white; color: var(--primary-color);">Criar Conta Gratuita</a>
+        <a href="/login" class="hero-link" style="background: transparent; border: 1px solid white;">Fazer Login</a>
+      </div>
+    <% } %>
+  </section>
+
+  <%- include("partials/footer") %>

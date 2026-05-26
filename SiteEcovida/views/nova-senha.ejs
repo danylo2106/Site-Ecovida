@@ -1,0 +1,79 @@
+<%- include("partials/header") %>
+
+<section class="auth-split" aria-labelledby="nova-senha-title">
+  <div class="auth-image" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80');">
+    <div class="auth-image-content">
+      <h2>Crie uma nova senha</h2>
+      <p>Defina uma senha forte e segura para garantir a proteção da sua conta e continuar colaborando com nossa comunidade.</p>
+    </div>
+  </div>
+
+  <div class="auth-form-container">
+    <div class="auth-form-wrapper">
+      <h2 id="nova-senha-title">Redefinir Senha</h2>
+      <p>Crie uma nova senha de acesso para sua conta EcoVida.</p>
+
+      <form action="/nova-senha" method="POST" class="accessible-form" id="form-nova-senha">
+        <input type="hidden" name="token" value="<%= token %>">
+
+        <% if (typeof mensagemErro !== 'undefined' && mensagemErro) { %>
+          <p class="message error" role="alert"><%= mensagemErro %></p>
+        <% } %>
+
+        <% if (typeof mensagemSucesso !== 'undefined' && mensagemSucesso) { %>
+          <p class="message success" role="status"><%= mensagemSucesso %></p>
+        <% } %>
+
+        <div style="display: flex; flex-direction: column; margin-bottom: 16px;">
+          <label for="senha">Nova Senha</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Mínimo 6 caracteres"
+            required
+            aria-required="true"
+            minlength="6"
+            autocomplete="new-password"
+          >
+        </div>
+
+        <div style="display: flex; flex-direction: column; margin-bottom: 24px;">
+          <label for="confirmarSenha">Confirmar Nova Senha</label>
+          <input
+            type="password"
+            id="confirmarSenha"
+            name="confirmarSenha"
+            placeholder="Confirme sua nova senha"
+            required
+            aria-required="true"
+            minlength="6"
+            autocomplete="new-password"
+          >
+        </div>
+
+        <button type="submit" style="margin-bottom: 24px;">Redefinir Senha</button>
+        
+        <p class="form-link-text">
+          Lembrou a senha?
+          <a href="/login">Voltar ao Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('form-nova-senha');
+  const senha = document.getElementById('senha');
+  const confirmarSenha = document.getElementById('confirmarSenha');
+
+  form.addEventListener('submit', function(event) {
+    if (senha.value !== confirmarSenha.value) {
+      event.preventDefault();
+      alert('As senhas digitadas não coincidem. Por favor, tente novamente.');
+    }
+  });
+</script>
+
+<%- include("partials/footer") %>
